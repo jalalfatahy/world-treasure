@@ -1,37 +1,4 @@
-const CACHE = 'wt-pwa-v4';
-const ASSETS = [
-  './', './index.html', './WORLD_TREASURE_Fund_Simulator.html',
-  './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'
-];
-self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)));
-  self.skipWaiting();
-});
-self.addEventListener('activate', event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(
-    keys.filter(key => key.startsWith('wt-pwa-') && key !== CACHE).map(key => caches.delete(key))
-  )));
-  self.clients.claim();
-});
-self.addEventListener('fetch', event => {
-  const request = event.request;
-  if (request.method !== 'GET') return;
-  const url = new URL(request.url);
-  // Never cache API/admin responses or cross-origin authenticated data.
-  if (url.origin !== self.location.origin || /^\/(api|admin)(?:\/|$)/.test(url.pathname)) return;
-  event.respondWith((async () => {
-    const cached = await caches.match(request);
-    if (cached) return cached;
-    try {
-      const response = await fetch(request);
-      if (response.ok && response.type === 'basic' && request.destination !== 'document') {
-        const copy = response.clone();
-        caches.open(CACHE).then(cache => cache.put(request, copy)).catch(() => {});
-      }
-      return response;
-    } catch (error) {
-      if (request.mode === 'navigate') return caches.match('./index.html');
-      throw error;
-    }
-  })());
-});
+const CACHE='wt-pwa-v5';
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./','./index.html','./manifest.webmanifest'])));self.skipWaiting()});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('wt-pwa-')&&k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim()});
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);if(u.origin!==self.location.origin)return;e.respondWith(fetch(r).then(res=>{if(res.ok){const c=res.clone();caches.open(CACHE).then(x=>x.put(r,c)).catch(()=>{})}return res}).catch(()=>caches.match(r).then(h=>h||caches.match('./index.html'))))});
