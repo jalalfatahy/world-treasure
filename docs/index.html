@@ -1,56 +1,204 @@
-<!doctype html><html lang="fa" dir="rtl"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#08111f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="World Treasure"><meta name="application-name" content="World Treasure"><link rel="apple-touch-icon" href="./icons/icon-192.png"><link rel="manifest" href="manifest.webmanifest">
-<title>WORLD TREASURE</title>
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>سرگرمی‌های فکری</title>
 <style>
-:root{--bg:#08111f;--panel:#122239;--gold:#f4c65e;--muted:#9fb0c5;--cyan:#53d6e8}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f7fb;font-family:Tahoma,Arial,sans-serif}
-header{padding:17px;background:#0b192b;border-bottom:1px solid #29415d;display:flex;justify-content:space-between;align-items:center}
-.brand{font-weight:bold;color:var(--gold);font-size:19px}.tag{font-size:11px;color:var(--cyan)}
-nav{display:flex;gap:8px;padding:12px;position:sticky;top:0;background:#08111fee}
-button{border:1px solid #38516d;background:#172b43;color:white;border-radius:11px;padding:11px;cursor:pointer}
-nav button{flex:1}button.active,.primary{background:#dba83d;color:#151515;border-color:#f4c65e;font-weight:bold}
-main{max-width:850px;margin:auto;padding:10px 14px 40px}.hero,.card,.stat{background:var(--panel);border:1px solid #29415d;border-radius:16px;padding:15px;margin:12px 0}
-h1{font-size:22px;margin:8px 0;color:var(--gold)}h2{font-size:15px;margin:0 0 12px}
-p,.muted,small{color:var(--muted);font-size:12px;line-height:1.8}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat strong{display:block;color:var(--gold);font-size:19px;margin-top:6px}
-.map{height:190px;border-radius:13px;background:linear-gradient(135deg,#17354a,#0b1a2b);display:grid;place-items:center;color:#8bd9df;border:1px solid #34566d;font-size:13px}
-.item{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid #29415d;padding:12px 0}.item:last-child{border:0}.gold{color:var(--gold)}
-input,select{width:100%;padding:11px;border-radius:9px;border:1px solid #38516d;background:#091625;color:white}label{display:block;color:var(--muted);font-size:11px;margin:10px 0 5px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.hidden{display:none!important}.notice{background:#382f1c;color:#f6dda3;padding:10px;border-radius:10px;font-size:11px;line-height:1.8;margin-top:12px}
-.radar{height:100px;display:grid;place-items:center;background:repeating-radial-gradient(circle,#17384b 0 1px,#0d2031 2px 25px);border-radius:50%;width:100px;margin:12px auto}.dot{width:12px;height:12px;background:var(--gold);border-radius:50%;box-shadow:0 0 18px var(--gold)}
-footer{text-align:center;color:#71869b;font-size:10px;padding:20px}
-button,input,select{font:inherit}button{min-height:44px;touch-action:manipulation}input,select{min-height:44px;font-size:16px}header{padding-top:max(14px,env(safe-area-inset-top));gap:8px}.install-btn{white-space:nowrap;background:#173c4a;border-color:#53d6e8;color:#b9f5fb;font-size:12px;padding:9px 12px}.install-help{position:fixed;inset:auto 12px max(12px,env(safe-area-inset-bottom));z-index:20;background:#142b40;border:1px solid #53d6e8;border-radius:14px;padding:14px;box-shadow:0 8px 30px #0009;line-height:1.9;font-size:13px}.install-help button{margin-top:8px;width:100%}main{padding-bottom:max(40px,env(safe-area-inset-bottom))}nav{z-index:5} .item button{font-size:11px;padding:8px;min-height:40px}
-@media(max-width:420px){header{padding-left:10px;padding-right:10px}.brand{font-size:16px}.tag{font-size:10px}nav{padding:9px;gap:6px}nav button{font-size:12px;padding:9px 5px}.stats{gap:7px}.stat{padding:12px}.stat strong{font-size:17px}.grid{grid-template-columns:1fr 1fr}.item{align-items:flex-start}.item>span:last-child{text-align:left}.hero,.card{padding:13px;margin:10px 0}}
-@media(display-mode:standalone){header{padding-top:max(14px,env(safe-area-inset-top))}}
-</style></head><body>
-<header><div><div class="brand">✦ WORLD TREASURE</div><div class="tag">شکار گنج جهانی · نسخه موبایل</div></div><button id="installButton" class="install-btn" type="button" onclick="installApp()">نصب برنامه</button></header>
-<nav><button id="bgame" class="active" onclick="tab('game')">صفحه بازی</button><button id="badmin" onclick="tab('admin')">مدیریت نقاط</button></nav>
-<main>
-<section id="game"><div class="hero"><div class="tag">ماجراجویی در سراسر جهان · محیط آزمایشی</div><h1>گنج بعدی را پیدا کن</h1><p>نسخه نمایشی بازی با نقشه، فهرست گنج‌ها، رادار آزمایشی و سه فرصت حدس برای هر گنج.</p></div>
-<div class="stats"><div class="stat"><small>گنج‌های فعال</small><strong id="count">0</strong></div><div class="stat"><small>مجموع جوایز نمونه</small><strong id="sum">$0</strong></div></div>
-<div class="card"><h2>اتصال به سرور آزمایشی</h2><label>نشانی API (HTTPS)</label><input id="apiBase" placeholder="https://your-test-server.example"><label>توکن بازیکن آزمایشی</label><input id="playerToken" type="password" autocomplete="off" placeholder="توکن صادرشده توسط مدیر"><button class="primary" style="width:100%;margin-top:10px" onclick="connectServer()">اتصال و دریافت فهرست امن گنج‌ها</button><div class="notice" id="serverStatus">در حالت محلی، فقط نقاط نمونه همین دستگاه نمایش داده می‌شوند. مختصات سرور به برنامه بازیکن ارسال نمی‌شود.</div></div><div class="card"><h2>نقشه گنج‌ها</h2><div class="map">🌍 نقشه شماتیک جهان · نقاط گنج</div><div id="treasures"></div><div class="notice" id="claimStatus">برای ارسال موقعیت، دکمه بررسی GPS هر گنج را خودتان بزنید؛ موقعیت فقط پس از این اقدام به سرور آزمایشی ارسال می‌شود.</div></div>
-<div class="card"><h2>رادار نزدیک‌یابی نمایشی</h2><div class="radar"><div class="dot"></div></div><div style="text-align:center;color:var(--gold);font-size:24px" id="dist">۲۰ کیلومتر</div><label>فاصله فرضی تا گنج</label><input type="range" min="0" max="20000" step="100" value="20000" oninput="distance(this.value)"><div class="notice" id="hint">این رادار شبیه‌سازی است و از GPS واقعی استفاده نمی‌کند.</div></div></section>
-<section id="admin" class="hidden"><div class="hero"><h1>مدیریت نقاط گنج</h1><p>افزودن، فعال/غیرفعال کردن و حذف نقاط. تغییرات روی همین دستگاه ذخیره می‌شوند.</p></div>
-<div class="card"><h2>افزودن نقطه</h2><label>نام گنج</label><input id="name" placeholder="نام نقطه"><div class="grid"><div><label>قاره</label><select id="continent"><option>آسیا</option><option>اروپا</option><option>آفریقا</option><option>آمریکای شمالی</option><option>آمریکای جنوبی</option><option>اقیانوسیه</option></select></div><div><label>جایزه (دلار)</label><input id="prize" type="number" value="10000" min="0"></div><div><label>عرض جغرافیایی</label><input id="lat" type="number" step="any" placeholder="35.68"></div><div><label>طول جغرافیایی</label><input id="lng" type="number" step="any" placeholder="51.38"></div></div><button class="primary" style="width:100%;margin-top:12px" onclick="add()">ثبت نقطه جدید</button></div>
-<div class="card"><h2>فهرست نقاط</h2><div id="adminlist"></div><button style="width:100%;margin-top:12px" onclick="reset()">بازگردانی نقاط نمونه</button></div>
-<div class="notice">این نسخه آزمایشی است. مختصات نمونه در مرورگر ذخیره می‌شوند؛ برای بازی واقعی باید اطلاعات محرمانه و اعتبارسنجی برنده در سرور امن باشد.</div></section>
-</main><footer>WORLD TREASURE · نسخه نمایشی · بدون پرداخت واقعی</footer>
+:root{--primary:#4F7DF3;--primary-light:#E8F0FE;--secondary:#10B981;--secondary-light:#D1FAE5;--accent:#F59E0B;--accent-light:#FEF3C7;--card:#FFFFFF;--text:#1E293B;--text2:#64748B;--border:#E2E8F0;--danger:#EF4444;--radius:14px;--shadow:0 4px 16px rgba(79,125,243,0.12)}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:Tahoma,'Segoe UI',sans-serif;background:linear-gradient(160deg,#EEF4FF 0%,#F0FDF4 40%,#FFFBEB 100%);color:var(--text);min-height:100vh;line-height:1.6;font-size:15px}
+#app{max-width:480px;margin:0 auto;padding:12px;min-height:100vh;display:flex;flex-direction:column}
+.header{display:flex;justify-content:space-between;align-items:center;background:var(--card);padding:12px 14px;border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:16px;gap:8px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:6px;font-size:1.1rem;font-weight:700;color:var(--primary);cursor:pointer}
+.logo span{font-size:1.5rem}
+.user-info{display:flex;align-items:center;gap:8px}
+.points-box{background:var(--primary-light);padding:6px 12px;border-radius:50px;display:flex;align-items:center;gap:4px;font-weight:700;color:var(--primary);font-size:0.95rem}
+.btn{border:none;border-radius:50px;font-family:inherit;font-weight:600;cursor:pointer;transition:0.2s;padding:8px 14px;font-size:0.9rem}
+.btn-buy{background:linear-gradient(135deg,var(--secondary),#059669);color:#fff}
+.btn-buy:active{transform:scale(0.96)}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-danger{background:#FEE2E2;color:var(--danger)}
+.btn-full{width:100%;padding:12px;font-size:1rem;border-radius:12px}
+.page{display:none;flex:1}
+.page.active{display:block}
+.hero{text-align:center;margin-bottom:18px;padding:8px}
+.hero h1{font-size:1.35rem;margin-bottom:6px}
+.hero p{color:var(--text2);font-size:0.9rem}
+.games-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.game-card{background:var(--card);border-radius:var(--radius);padding:16px 10px;text-align:center;box-shadow:var(--shadow);cursor:pointer;border:2px solid transparent;position:relative;transition:0.2s}
+.game-card:active{transform:scale(0.97);border-color:var(--primary)}
+.game-card .icon{font-size:2.2rem;display:block;margin-bottom:6px}
+.game-card h3{font-size:0.95rem;margin-bottom:2px}
+.game-card .desc{font-size:0.75rem;color:var(--text2);margin-bottom:8px;min-height:32px}
+.game-card .cost{display:inline-block;background:var(--accent-light);color:#B45309;padding:3px 10px;border-radius:20px;font-size:0.75rem;font-weight:600}
+.difficulty{position:absolute;top:8px;left:8px;font-size:0.65rem;padding:2px 7px;border-radius:8px;font-weight:600}
+.difficulty.easy{background:#D1FAE5;color:#065F46}
+.difficulty.medium{background:#FEF3C7;color:#92400E}
+.difficulty.hard{background:#FEE2E2;color:#991B1B}
+.btn-back{background:var(--primary-light);color:var(--primary);border:none;padding:8px 14px;border-radius:50px;font-family:inherit;font-weight:600;cursor:pointer;margin-bottom:12px;font-size:0.9rem}
+#game-container{background:var(--card);border-radius:var(--radius);padding:18px 14px;box-shadow:var(--shadow);min-height:360px}
+.game-header{text-align:center;margin-bottom:16px}
+.game-header h2{font-size:1.25rem;margin-bottom:4px}
+.game-header p{color:var(--text2);font-size:0.85rem}
+.game-status{text-align:center;margin:12px 0;font-weight:600;font-size:1rem;min-height:24px}
+.modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,0.55);z-index:1000;align-items:flex-end;justify-content:center;padding:0}
+.modal.active{display:flex}
+.modal-content{background:#fff;border-radius:20px 20px 0 0;padding:20px 16px 30px;width:100%;max-width:480px;max-height:92vh;overflow-y:auto;position:relative}
+.modal-close{position:absolute;top:10px;left:12px;background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--text2);line-height:1}
+.modal-content h2{text-align:center;margin-bottom:6px;color:var(--primary);font-size:1.2rem}
+.modal-desc{text-align:center;color:var(--text2);font-size:0.85rem;margin-bottom:14px}
+.packages{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.package{border:2px solid var(--border);border-radius:12px;padding:12px 8px;text-align:center;transition:0.15s}
+.package.selected,.package:active{border-color:var(--primary);background:var(--primary-light)}
+.pkg-points{font-weight:700;font-size:1.05rem}
+.pkg-price{color:var(--text2);margin:4px 0 8px;font-size:0.85rem}
+.btn-select{background:var(--primary);color:#fff;border:none;padding:6px 0;border-radius:20px;font-family:inherit;font-size:0.8rem;cursor:pointer;width:100%}
+.payment-section{border-top:1px solid var(--border);padding-top:14px;margin-top:8px;display:none}
+.payment-section.show{display:block}
+.card-info{background:var(--primary-light);border-radius:12px;padding:12px;text-align:center;margin-bottom:12px}
+.card-number{font-size:1.15rem;font-weight:700;letter-spacing:1px;color:var(--primary);margin:8px 0;direction:ltr;font-family:monospace}
+.form-group{margin-bottom:10px}
+.form-group label{display:block;margin-bottom:4px;font-weight:600;font-size:0.85rem}
+.form-group input{width:100%;padding:11px 12px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:1rem}
+.form-group input:focus{outline:none;border-color:var(--primary)}
+.note{font-size:0.75rem;color:var(--text2);margin-top:10px;text-align:center}
+.admin-item{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:10px;font-size:0.85rem}
+.admin-item .row{display:flex;justify-content:space-between;margin-bottom:4px}
+.admin-item .status-pending{color:var(--accent);font-weight:700}
+.admin-item .status-confirmed{color:var(--secondary);font-weight:700}
+.admin-actions{display:flex;gap:8px;margin-top:8px}
+.memory-board{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:320px;margin:0 auto}
+.memory-card{aspect-ratio:1;background:var(--primary);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;cursor:pointer;color:transparent;user-select:none;transition:0.25s}
+.memory-card.flipped,.memory-card.matched{background:var(--secondary-light);color:var(--text)}
+.memory-card.matched{background:#A7F3D0}
+.ttt-board{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:240px;margin:0 auto}
+.ttt-cell{aspect-ratio:1;background:var(--primary-light);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:700;cursor:pointer}
+.ttt-cell.taken{cursor:default}
+.quiz-options{display:flex;flex-direction:column;gap:8px;max-width:340px;margin:14px auto 0}
+.quiz-btn{background:var(--primary-light);border:2px solid transparent;padding:12px;border-radius:10px;font-family:inherit;font-size:0.95rem;cursor:pointer;text-align:right}
+.quiz-btn.correct{background:#D1FAE5;border-color:#10B981}
+.quiz-btn.wrong{background:#FEE2E2;border-color:#EF4444}
+.number-input-area{text-align:center;margin-top:14px}
+.number-input-area input{width:110px;padding:10px;font-size:1.2rem;text-align:center;border:2px solid var(--border);border-radius:10px;font-family:inherit}
+.btn-game{background:var(--primary);color:#fff;border:none;padding:10px 22px;border-radius:50px;font-family:inherit;font-weight:600;cursor:pointer;margin:8px 4px;font-size:0.9rem}
+.btn-game.secondary{background:var(--text2)}
+.reaction-box{width:180px;height:180px;margin:24px auto;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:1.05rem;font-weight:600;cursor:pointer;user-select:none;text-align:center;padding:10px}
+.reaction-box.wait{background:#FCA5A5;color:#7F1D1D}
+.reaction-box.ready{background:#86EFAC;color:#14532D}
+.reaction-box.start{background:var(--primary-light);color:var(--primary)}
+.rps-choices{display:flex;justify-content:center;gap:14px;margin:24px 0}
+.rps-btn{width:72px;height:72px;border-radius:50%;border:3px solid var(--border);background:#fff;font-size:2rem;cursor:pointer}
+.color-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:260px;margin:14px auto}
+.color-cell{aspect-ratio:1;border-radius:12px;cursor:pointer;border:3px solid transparent}
+.sudoku-board{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;max-width:240px;margin:14px auto;background:var(--text);padding:3px;border-radius:8px}
+.sudoku-cell{aspect-ratio:1;background:#fff;display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:600}
+.sudoku-cell input{width:100%;height:100%;border:none;text-align:center;font-size:1.2rem;font-weight:600;font-family:inherit;background:transparent}
+.sudoku-cell.fixed{background:var(--primary-light)}
+.scramble-word{font-size:1.6rem;letter-spacing:6px;text-align:center;margin:16px 0;font-weight:700;color:var(--primary)}
+.footer{text-align:center;padding:14px 8px;color:var(--text2);font-size:0.75rem;margin-top:auto}
+.footer a{color:var(--primary);text-decoration:none;font-weight:600}
+#msg-box{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1E293B;color:#fff;padding:12px 20px;border-radius:12px;font-size:0.9rem;z-index:2000;max-width:90%;text-align:center;display:none;box-shadow:0 8px 24px rgba(0,0,0,0.25)}
+#msg-box.show{display:block;animation:fadeUp .3s}
+@keyframes fadeUp{from{opacity:0;transform:translateX(-50%) translateY(20px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+</style>
+</head>
+<body>
+<div id="app">
+<header class="header">
+<div class="logo" id="logo-btn"><span>🧠</span> سرگرمی‌های فکری</div>
+<div class="user-info">
+<div class="points-box">⭐ <span id="points-value">۰</span></div>
+<button class="btn btn-buy" onclick="showBuy()">خرید امتیاز</button>
+</div>
+</header>
+<main id="home" class="page active">
+<div class="hero"><h1>به دنیای سرگرمی‌های فکری خوش آمدید!</h1><p>۱۰ بازی جذاب و متنوع. امتیاز اولیه رایگان بگیرید و لذت ببرید.</p></div>
+<div class="games-grid" id="games-grid"></div>
+</main>
+<main id="game" class="page">
+<button class="btn-back" onclick="goHome()">← بازگشت به خانه</button>
+<div id="game-container"></div>
+</main>
+<main id="admin" class="page">
+<button class="btn-back" onclick="goHome()">← بازگشت</button>
+<h2 style="text-align:center;margin-bottom:14px;color:var(--primary)">پنل مدیریت پرداخت‌ها</h2>
+<div id="admin-list"></div>
+<p style="text-align:center;color:var(--text2);font-size:0.8rem;margin-top:16px">برای تأیید، واریز را در حساب بانکی چک کنید سپس دکمه تأیید را بزنید.</p>
+</main>
+<div id="buy-modal" class="modal">
+<div class="modal-content">
+<button class="modal-close" onclick="closeBuy()">×</button>
+<h2>خرید امتیاز</h2>
+<p class="modal-desc">حداقل مبلغ ۱۰۰ تومان. پس از واریز کارت‌به‌کارت، کد پیگیری را وارد کنید.</p>
+<div class="packages">
+<div class="package" data-p="50" data-price="1000" onclick="selectPkg(this)"><div class="pkg-points">۵۰ امتیاز</div><div class="pkg-price">۱٬۰۰۰ تومان</div><button class="btn-select">انتخاب</button></div>
+<div class="package" data-p="150" data-price="2500" onclick="selectPkg(this)"><div class="pkg-points">۱۵۰ امتیاز</div><div class="pkg-price">۲٬۵۰۰ تومان</div><button class="btn-select">انتخاب</button></div>
+<div class="package" data-p="400" data-price="6000" onclick="selectPkg(this)"><div class="pkg-points">۴۰۰ امتیاز</div><div class="pkg-price">۶٬۰۰۰ تومان</div><button class="btn-select">انتخاب</button></div>
+<div class="package" data-p="1000" data-price="12000" onclick="selectPkg(this)"><div class="pkg-points">۱٬۰۰۰ امتیاز</div><div class="pkg-price">۱۲٬۰۰۰ تومان</div><button class="btn-select">انتخاب</button></div>
+</div>
+<div class="payment-section" id="pay-sec">
+<h3 style="text-align:center;margin-bottom:10px;font-size:1rem">پرداخت کارت به کارت</h3>
+<div class="card-info"><p style="font-size:0.85rem">مبلغ را به این کارت واریز کنید:</p><div class="card-number">۶۰۳۷-۹۹۱۲-۳۴۵۶-۷۸۹۰</div><p style="font-size:0.8rem;color:var(--text2)">به نام: شرکت سرگرمی‌های فکری</p><p style="margin-top:6px">مبلغ: <strong id="pay-amount">۰</strong> تومان</p></div>
+<div class="form-group"><label>کد پیگیری تراکنش</label><input type="text" id="tracking" placeholder="مثال: ۱۲۳۴۵۶۷۸۹۰" inputmode="numeric"></div>
+<div class="form-group"><label>۴ رقم آخر کارت مبدأ</label><input type="text" id="last4" maxlength="4" placeholder="مثال: ۱۲۳۴" inputmode="numeric"></div>
+<button class="btn btn-buy btn-full" onclick="submitPay()">ثبت واریز و درخواست تأیید</button>
+<p class="note">پس از ثبت، درخواست در پنل مدیریت قرار می‌گیرد. ادمین پس از چک کردن حساب بانکی، امتیاز را تأیید می‌کند.</p>
+</div>
+</div>
+</div>
+<div id="msg-box"></div>
+<footer class="footer">© سرگرمی‌های فکری | نسخه موبایل<br><a href="#" onclick="openAdminLogin();return false;">ورود به پنل مدیریت</a></footer>
+</div>
 <script>
-let deferredInstallPrompt=null;
-const seed=[{name:"گنج آسیایی ۰۱",continent:"آسیا",prize:10000,lat:35.68,lng:51.38,status:true},{name:"گنج اروپایی ۰۱",continent:"اروپا",prize:20000,lat:48.85,lng:2.35,status:true},{name:"گنج آفریقایی ۰۱",continent:"آفریقا",prize:30000,lat:-1.28,lng:36.82,status:true},{name:"گنج آمریکایی ۰۱",continent:"آمریکای شمالی",prize:50000,lat:40.71,lng:-74,status:true},{name:"گنج اقیانوسیه ۰۱",continent:"اقیانوسیه",prize:75000,lat:-33.86,lng:151.2,status:false}];
-let pts=JSON.parse(localStorage.getItem("wt_points")||"null")||seed;let serverTreasures=null,apiToken="",apiUrl="";
-const $=id=>document.getElementById(id), fmt=n=>"$"+Number(n).toLocaleString("en-US"), esc=v=>String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
-$("apiBase").value=localStorage.getItem("wt_api_base")||"";
-async function connectServer(){const base=$("apiBase").value.trim().replace(/\/$/,""),token=$("playerToken").value.trim();if(!/^https:\/\//i.test(base)||!token){alert("نشانی HTTPS و توکن بازیکن آزمایشی لازم است.");return}$("serverStatus").textContent="در حال اتصال…";try{const r=await fetch(base+"/api/treasures",{headers:{Authorization:"Bearer "+token}});const data=await r.json();if(!r.ok)throw new Error(data.error||"خطای اتصال");serverTreasures=data.treasures||[];apiToken=token;apiUrl=base;localStorage.setItem("wt_api_base",base);render();$("serverStatus").textContent="اتصال برقرار شد؛ فقط فهرست گنج‌های فعالِ رزروشده دریافت شد. هیچ مختصاتی به مرورگر ارسال نشده است."}catch(e){serverTreasures=null;apiToken="";apiUrl="";$("serverStatus").textContent="اتصال ناموفق: "+e.message+" · داده‌های محلی نمایشی باقی ماندند."}}
-function save(){localStorage.setItem("wt_points",JSON.stringify(pts))}
-function render(){let a=serverTreasures||pts.filter(p=>p.status);$("count").textContent=a.length;$("sum").textContent=fmt(a.reduce((s,p)=>s+Number(p.prizeAmount??p.prize),0));$("treasures").innerHTML=a.map(p=>`<div class="item"><span><b>${esc(p.name||p.id)}</b><br><small>${esc(p.continent||"فهرست دریافتی از سرور آزمایشی")}</small></span><span><b class="gold">${fmt(p.prizeAmount??p.prize)}</b>${serverTreasures?`<br><button onclick="startHunt('${p.id}')">بررسی GPS و ثبت ادعا</button>`:""}</span></div>`).join("")||"<p>گنج فعالی نیست.</p>";$("adminlist").innerHTML=pts.map((p,i)=>`<div class="item"><span><b>${esc(p.name)}</b><br><small>${esc(p.continent)} · ${fmt(p.prize)} · ${p.status?"فعال":"غیرفعال"}<br>${esc(p.lat)}, ${esc(p.lng)}</small></span><span><button onclick="toggle(${i})">تغییر وضعیت</button> <button onclick="del(${i})">حذف</button></span></div>`).join("")||"<p>نقطه‌ای ثبت نشده است.</p>"}
-async function apiCall(path,options={}){const response=await fetch(apiUrl+path,{...options,headers:{Authorization:"Bearer "+apiToken,"Content-Type":"application/json",...(options.headers||{})}});let data={};try{data=await response.json()}catch{}if(!response.ok){const e=new Error(data.error||"خطای ارتباط با سرور");e.data=data;throw e}return data}
-function gpsSample(){return new Promise((resolve,reject)=>{if(!navigator.geolocation)return reject(new Error("این مرورگر از GPS پشتیبانی نمی‌کند."));navigator.geolocation.getCurrentPosition(pos=>resolve({lat:pos.coords.latitude,lon:pos.coords.longitude,accuracy:pos.coords.accuracy,timestamp:pos.timestamp}),err=>reject(new Error(err.message||"دریافت موقعیت ناموفق بود.")),{enableHighAccuracy:true,maximumAge:0,timeout:15000})})}
-const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-async function startHunt(id){if(!apiToken||!apiUrl)return alert("ابتدا به سرور آزمایشی متصل شوید.");if(!confirm("با ادامه، ۵ نمونه موقعیت GPS طی حدود ۶ ثانیه به سرور آزمایشی ارسال می‌شود. ادامه می‌دهید؟"))return;const status=$("claimStatus");status.textContent="در حال دریافت چالش امن از سرور…";try{const challenge=await apiCall("/api/treasures/"+encodeURIComponent(id)+"/claim-challenge",{method:"POST"});const samples=[];for(let i=0;i<5;i++){status.textContent=`در حال نمونه‌برداری GPS: ${i+1} از ۵`;samples.push(await gpsSample());if(i<4)await pause(1500)}status.textContent="نمونه‌ها دریافت شد؛ در حال ارسال ادعا برای بررسی سرور…";const result=await apiCall("/api/treasures/"+encodeURIComponent(id)+"/claim",{method:"POST",body:JSON.stringify({challengeId:challenge.challengeId,samples})});status.textContent="ادعا با موفقیت ثبت شد. وضعیت: در انتظار پایان رقابت و بررسی مدیر. شناسه پیگیری: "+result.claimId;}catch(e){const extra=e.data?.attemptsRemaining!==undefined?" · فرصت باقی‌مانده: "+e.data.attemptsRemaining:"";status.textContent="ثبت ادعا انجام نشد: "+e.message+extra}}
-function tab(t){$("game").classList.toggle("hidden",t!=="game");$("admin").classList.toggle("hidden",t!=="admin");$("bgame").classList.toggle("active",t==="game");$("badmin").classList.toggle("active",t==="admin")}
-function add(){let name=$("name").value.trim(),pr=+$("prize").value,lat=+$("lat").value,lng=+$("lng").value;if(!name||pr<0||!Number.isFinite(lat)||!Number.isFinite(lng)||lat < -90||lat>90||lng < -180||lng>180){alert("اطلاعات معتبر وارد کنید.");return}pts.push({name,continent:$("continent").value,prize:pr,lat,lng,status:true});save();render();$("name").value=""}
-function toggle(i){pts[i].status=!pts[i].status;save();render()}function del(i){if(confirm("نقطه حذف شود؟")){pts.splice(i,1);save();render()}}function reset(){if(confirm("نقاط نمونه بازگردانی شوند؟")){pts=seed.map(x=>({...x}));save();render()}}
-function distance(v){let n=+v;$("dist").textContent=n>=1000?(n/1000).toFixed(1)+" کیلومتر":n+" متر";$("hint").textContent=n<=500?"شمارش معکوس ۱۰ ثانیه‌ای (نمایشی)":n<=1000?"جهت‌نما فعال می‌شود (نمایشی)":"سیگنال رادار در حال نزدیک شدن است (نمایشی)"}
-if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));render();
-</script></body></html>
+function toFa(n){return String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}
+function $(id){return document.getElementById(id)}
+const INIT_POINTS=30,KEY_PTS='fekri_pts_v2',KEY_PAY='fekri_pay_v2';
+let pts=0,selPkg=null,logoClicks=0;
+function loadPts(){const s=localStorage.getItem(KEY_PTS);if(s===null){pts=INIT_POINTS;savePts();setTimeout(()=>toast('🎉 '+toFa(INIT_POINTS)+' امتیاز اولیه رایگان دریافت کردید!'),400)}else{pts=parseInt(s)||0}updatePts()}
+function savePts(){localStorage.setItem(KEY_PTS,pts)}
+function updatePts(){$('points-value').textContent=toFa(pts)}
+function addPts(n){pts+=n;savePts();updatePts()}
+function spendPts(n){if(pts<n)return false;pts-=n;savePts();updatePts();return true}
+let toastTimer;function toast(msg){const el=$('msg-box');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),3200)}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(id).classList.add('active')}
+function goHome(){showPage('home')}
+const GAMES=[
+{id:'memory',title:'حافظه تصویری',icon:'🃏',desc:'کارت‌های مشابه را پیدا کنید',cost:5,diff:'easy',init:initMemory},
+{id:'tictactoe',title:'دوز',icon:'❌',desc:'با هوش مصنوعی بازی کنید',cost:3,diff:'easy',init:initTTT},
+{id:'mathquiz',title:'آزمون ریاضی',icon:'🔢',desc:'سوالات ریاضی سریع',cost:4,diff:'easy',init:initMath},
+{id:'numberguess',title:'حدس عدد',icon:'🎯',desc:'عدد مخفی را پیدا کنید',cost:5,diff:'medium',init:initGuess},
+{id:'rps',title:'سنگ کاغذ قیچی',icon:'✊',desc:'سه دور با کامپیوتر',cost:3,diff:'easy',init:initRPS},
+{id:'reaction',title:'زمان واکنش',icon:'⚡',desc:'سرعت واکنش خود را بسنجید',cost:4,diff:'medium',init:initReact},
+{id:'colormatch',title:'تطبیق رنگ',icon:'🎨',desc:'رنگ هدف را پیدا کنید',cost:5,diff:'medium',init:initColor},
+{id:'sudoku',title:'سودوکو ۴×۴',icon:'🧩',desc:'پازل منطقی ساده',cost:8,diff:'hard',init:initSudoku},
+{id:'scramble',title:'کلمه درهم',icon:'🔤',desc:'حروف را مرتب کنید',cost:6,diff:'medium',init:initScramble},
+{id:'sequence',title:'توالی حافظه',icon:'📶',desc:'الگوی نور را به خاطر بسپارید',cost:7,diff:'hard',init:initSeq}
+];
+function diffLabel(d){return d==='easy'?'آسان':d==='medium'?'متوسط':'سخت'}
+function renderGames(){const g=$('games-grid');g.innerHTML='';GAMES.forEach(game=>{const card=document.createElement('div');card.className='game-card';card.onclick=()=>startGame(game);card.innerHTML=`<span class="difficulty ${game.diff}">${diffLabel(game.diff)}</span><span class="icon">${game.icon}</span><h3>${game.title}</h3><p class="desc">${game.desc}</p><span class="cost">${toFa(game.cost)} امتیاز</span>`;g.appendChild(card)})}
+function startGame(game){if(!spendPts(game.cost)){toast('امتیاز کافی ندارید! امتیاز بخرید.');return}showPage('game');const c=$('game-container');c.innerHTML='';game.init(c)}
+function showBuy(){$('buy-modal').classList.add('active');$('pay-sec').classList.remove('show');selPkg=null;document.querySelectorAll('.package').forEach(p=>p.classList.remove('selected'))}
+function closeBuy(){$('buy-modal').classList.remove('active')}
+function selectPkg(el){document.querySelectorAll('.package').forEach(p=>p.classList.remove('selected'));el.classList.add('selected');selPkg={points:+el.dataset.p,price:+el.dataset.price};$('pay-sec').classList.add('show');$('pay-amount').textContent=toFa(selPkg.price);$('tracking').value='';$('last4').value=''}
+function submitPay(){if(!selPkg){toast('ابتدا بسته را انتخاب کنید');return}const tr=$('tracking').value.trim(),l4=$('last4').value.trim();if(!tr||tr.length<5){toast('کد پیگیری معتبر وارد کنید');return}if(!/^\d{4}$/.test(l4)){toast('۴ رقم آخر کارت را درست وارد کنید');return}const pays=JSON.parse(localStorage.getItem(KEY_PAY)||'[]');pays.push({id:Date.now(),points:selPkg.points,price:selPkg.price,tracking:tr,last4:l4,status:'pending',time:new Date().toLocaleString('fa-IR')});localStorage.setItem(KEY_PAY,JSON.stringify(pays));closeBuy();toast('درخواست ثبت شد. منتظر تأیید ادمین بمانید.')}
+function openAdminLogin(){const pass=prompt('رمز پنل مدیریت را وارد کنید:');if(pass==='admin123')showAdmin();else if(pass!==null)toast('رمز اشتباه است')}
+$('logo-btn').addEventListener('click',()=>{logoClicks++;if(logoClicks>=5){logoClicks=0;openAdminLogin()}setTimeout(()=>logoClicks=0,2000)});
+function showAdmin(){showPage('admin');renderAdmin()}
+function renderAdmin(){const list=$('admin-list');const pays=JSON.parse(localStorage.getItem(KEY_PAY)||'[]').reverse();if(!pays.length){list.innerHTML='<p style="text-align:center;color:var(--text2);padding:30px">هیچ درخواستی وجود ندارد</p>';return}list.innerHTML=pays.map(p=>`<div class="admin-item"><div class="row"><span>امتیاز:</span><strong>${toFa(p.points)}</strong></div><div class="row"><span>مبلغ:</span><strong>${toFa(p.price)} تومان</strong></div><div class="row"><span>کد پیگیری:</span><strong style="direction:ltr">${p.tracking}</strong></div><div class="row"><span>۴ رقم آخر:</span><strong>${p.last4}</strong></div><div class="row"><span>زمان:</span><span>${p.time}</span></div><div class="row"><span>وضعیت:</span><span class="${p.status==='pending'?'status-pending':'status-confirmed'}">${p.status==='pending'?'در انتظار تأیید':'تأیید شده'}</span></div>${p.status==='pending'?`<div class="admin-actions"><button class="btn btn-primary" style="flex:1" onclick="confirmPay(${p.id})">✅ تأیید و اختصاص امتیاز</button><button class="btn btn-danger" onclick="rejectPay(${p.id})">رد</button></div>`:''}</div>`).join('')}
+function confirmPay(id){const pays=JSON.parse(localStorage.getItem(KEY_PAY)||'[]');const p=pays.find(x=>x.id===id);if(!p||p.status!=='pending')return;p.status='confirmed';localStorage.setItem(KEY_PAY,JSON.stringify(pays));addPts(p.points);toast('✅ '+toFa(p.points)+' امتیاز اضافه شد');renderAdmin()}
+function rejectPay(id){let pays=JSON.parse(localStorage.getItem(KEY_PAY)||'[]');pays=pays.filter(x=>x.id!==id);localStorage.setItem(KEY_PAY,JSON.stringify(pays));toast('درخواست رد شد');renderAdmin()}
+function initMemory(c){const emojis=['🍎','🍌','🍇','🍊','🍓','🍉','🍒','🥝'];let cards=[...emojis,...emojis].sort(()=>Math.random()-0.5),flipped=[],matched=0,moves=0,lock=false;c.innerHTML=`<div class="game-header"><h2>🃏 حافظه تصویری</h2><p>حرکات: <span id="mv">۰</span></p></div><div class="memory-board" id="mb"></div><div class="game-status" id="ms"></div>`;const board=$('mb');cards.forEach(e=>{const d=document.createElement('div');d.className='memory-card';d.dataset.e=e;d.textContent=e;d.onclick=()=>{if(lock||d.classList.contains('flipped')||d.classList.contains('matched'))return;d.classList.add('flipped');flipped.push(d);if(flipped.length===2){moves++;$('mv').textContent=toFa(moves);lock=true;if(flipped[0].dataset.e===flipped[1].dataset.e){flipped.forEach(x=>x.classList.add('matched'));matched+=2;flipped=[];lock=false;if(matched===16){$('ms').textContent='🎉 تمام! +۱۰ امتیاز';addPts(10)}}else{setTimeout(()=>{flipped.forEach(x=>x.classList.remove('flipped'));flipped=[];lock=false},650)}}};board.appendChild(d)})}
+function initTTT(c){let board=Array(9).fill(null),over=false;c.innerHTML=`<div class="game-header"><h2>❌ دوز</h2><p>شما X — کامپیوتر O</p></div><div class="ttt-board" id="tb"></div><div class="game-status" id="ts"></div><div style="text-align:center"><button class="btn-game" onclick="initTTT($('game-container'))">دوباره</button></div>`;const tb=$('tb');for(let i=0;i<9;i++){const cell=document.createElement('div');cell.className='ttt-cell';cell.onclick=()=>pMove(i);tb.appendChild(cell)}function pMove(i){if(board[i]||over)return;board[i]='X';render();if(win('X')){$('ts').textContent='🎉 بردید! +۸ امتیاز';addPts(8);over=true;return}if(board.every(x=>x)){$('ts').textContent='🤝 مساوی';over=true;return}setTimeout(ai,350)}function ai(){if(over)return;let m=best();board[m]='O';render();if(win('O')){$('ts').textContent='😔 کامپیوتر برد';over=true}else if(board.every(x=>x)){$('ts').textContent='🤝 مساوی';over=true}}function best(){for(let i=0;i<9;i++){if(!board[i]){board[i]='O';if(win('O')){board[i]=null;return i}board[i]=null}}for(let i=0;i<9;i++){if(!board[i]){board[i]='X';if(win('X')){board[i]=null;return i}board[i]=null}}if(!board[4])return 4;const cs=[0,2,6,8].filter(i=>!board[i]);if(cs.length)return cs[Math.floor(Math.random()*cs.length)];return board.findIndex(x=>!x)}function win(p){return [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]].some(([a,b,c])=>board[a]===p&&board[b]===p&&board[c]===p)}function render(){document.querySelectorAll('.ttt-cell').forEach((c,i)=>{c.textContent=board[i]||'';if(board[i])c.classList.add('taken')})}}
+function initMath(c){let score=0,q=0,total=5;c.innerHTML=`<div class="game-header"><h2>🔢 آزمون ریاضی</h2><p>سوال <span id="qn">۱</span> از ۵ | امتیاز: <span id="qs">۰</span></p></div><div id="qa" style="text-align:center;font-size:1.3rem;margin:16px 0"></div><div class="quiz-options" id="qo"></div><div class="game-status" id="qst"></div>`;next();function next(){if(q>=total){$('qa').innerHTML='';$('qo').innerHTML='';const b=score*2;$('qst').textContent=`پایان! ${toFa(score)} درست. +${toFa(b)} امتیاز`;addPts(b);return}q++;$('qn').textContent=toFa(q);const a=Math.floor(Math.random()*12)+1,b=Math.floor(Math.random()*12)+1,ops=['+','-','×'],op=ops[Math.floor(Math.random()*3)];let ans=op==='+'?a+b:op==='-'?a-b:a*b;$('qa').textContent=`${toFa(a)} ${op} ${toFa(b)} = ؟`;let opts=[ans];while(opts.length<4){let w=ans+Math.floor(Math.random()*11)-5;if(w!==ans&&!opts.includes(w))opts.push(w)}opts.sort(()=>Math.random()-0.5);const qo=$('qo');qo.innerHTML='';opts.forEach(o=>{const btn=document.createElement('button');btn.className='quiz-btn';btn.textContent=toFa(o);btn.onclick=()=>{if(o===ans){btn.classList.add('correct');score++;$('qs').textContent=toFa(score)}else btn.classList.add('wrong');setTimeout(next,550)};qo.appendChild(btn)})}}
+function initGuess(c){const secret=Math.floor(Math.random()*100)+1;let att=0,max=8;c.innerHTML=`<div class="game-header"><h2>🎯 حدس عدد</h2><p>بین ۱ تا ۱۰۰ — ${toFa(max)} فرصت</p></div><div class="number-input-area"><input type="number" id="gi" min="1" max="100" placeholder="حدس"><br><button class="btn-game" id="gb">حدس بزن</button></div><div class="game-status" id="gs"></div><div style="text-align:center;color:var(--text2);font-size:0.85rem">باقی‌مانده: <span id="al">${toFa(max)}</span></div>`;$('gb').onclick=()=>{const v=parseInt($('gi').value);if(!v||v<1||v>100){$('gs').textContent='عدد ۱ تا ۱۰۰ وارد کنید';return}att++;const left=max-att;$('al').textContent=toFa(left);if(v===secret){$('gs').textContent=`🎉 درست! عدد ${toFa(secret)}. +۱۲ امتیاز`;addPts(12);$('gi').disabled=true;$('gb').disabled=true}else if(left<=0){$('gs').textContent=`فرصت تمام. عدد ${toFa(secret)} بود.`;$('gi').disabled=true}else $('gs').textContent=v<secret?'⬆️ بزرگ‌تر است':'⬇️ کوچک‌تر است';$('gi').value=''}}
+function initRPS(c){let ps=0,as=0;c.innerHTML=`<div class="game-header"><h2>✊ سنگ کاغذ قیچی</h2><p>بهترین از ۳ | شما: <span id="ps">۰</span> — کامپیوتر: <span id="as">۰</span></p></div><div class="rps-choices"><button class="rps-btn" data-c="rock">✊</button><button class="rps-btn" data-c="paper">✋</button><button class="rps-btn" data-c="scissors">✌️</button></div><div class="game-status" id="rs">انتخاب کنید</div><div style="text-align:center"><button class="btn-game secondary" onclick="initRPS($('game-container'))">دوباره</button></div>`;document.querySelectorAll('.rps-btn').forEach(b=>b.onclick=()=>{if(ps>=2||as>=2)return;const map={rock:'✊',paper:'✋',scissors:'✌️'},choices=['rock','paper','scissors'],ai=choices[Math.floor(Math.random()*3)],p=b.dataset.c;let msg;if(p===ai)msg='مساوی!';else if((p==='rock'&&ai==='scissors')||(p==='paper'&&ai==='rock')||(p==='scissors'&&ai==='paper')){msg='بردید این دور!';ps++}else{msg='کامپیوتر برد این دور!';as++}$('ps').textContent=toFa(ps);$('as').textContent=toFa(as);$('rs').textContent=`شما ${map[p]} — کامپیوتر ${map[ai]} → ${msg}`;if(ps>=2){$('rs').textContent+=' 🎉 برنده شدید! +۶ امتیاز';addPts(6)}else if(as>=2)$('rs').textContent+=' 😔 کامپیوتر برد.'})}
+function initReact(c){let st,tid,state='start';c.innerHTML=`<div class="game-header"><h2>⚡ زمان واکنش</h2><p>وقتی سبز شد سریع کلیک کنید</p></div><div class="reaction-box start" id="rb">برای شروع کلیک کنید</div><div class="game-status" id="rst"></div>`;const box=$('rb');box.onclick=()=>{if(state==='start'||state==='done'){state='wait';box.className='reaction-box wait';box.textContent='صبر کنید...';$('rst').textContent='';tid=setTimeout(()=>{state='ready';box.className='reaction-box ready';box.textContent='کلیک کنید!';st=Date.now()},1500+Math.random()*2800)}else if(state==='wait'){clearTimeout(tid);state='done';box.className='reaction-box start';box.textContent='زود کلیک کردید! دوباره'}else if(state==='ready'){const ms=Date.now()-st;state='done';box.className='reaction-box start';box.textContent=toFa(ms)+' میلی‌ثانیه';let b=0;if(ms<250){b=15;$('rst').textContent='فوق‌العاده! +۱۵ امتیاز'}else if(ms<350){b=10;$('rst').textContent='عالی! +۱۰ امتیاز'}else if(ms<500){b=5;$('rst').textContent='خوب! +۵ امتیاز'}else $('rst').textContent='می‌توانید بهتر شوید';if(b)addPts(b)}}}
+function initColor(c){const colors=[{n:'قرمز',h:'#EF4444'},{n:'آبی',h:'#3B82F6'},{n:'سبز',h:'#22C55E'},{n:'زرد',h:'#EAB308'},{n:'بنفش',h:'#A855F7'},{n:'نارنجی',h:'#F97316'},{n:'صورتی',h:'#EC4899'},{n:'فیروزه‌ای',h:'#14B8A6'},{n:'خاکستری',h:'#6B7280'}];let target,score=0,round=0,total=6;c.innerHTML=`<div class="game-header"><h2>🎨 تطبیق رنگ</h2><p>رنگ <strong id="tn"></strong> را پیدا کنید | دور <span id="cr">۱</span> از ۶</p></div><div class="color-grid" id="cg"></div><div class="game-status" id="cst"></div>`;next();function next(){if(round>=total){$('cg').innerHTML='';const b=score*2;$('cst').textContent=`پایان! ${toFa(score)} درست. +${toFa(b)} امتیاز`;addPts(b);return}round++;$('cr').textContent=toFa(round);target=colors[Math.floor(Math.random()*colors.length)];$('tn').textContent=target.n;$('tn').style.color=target.h;let opts=[...colors].sort(()=>Math.random()-0.5).slice(0,8);if(!opts.find(x=>x.n===target.n))opts[0]=target;opts.sort(()=>Math.random()-0.5);const cg=$('cg');cg.innerHTML='';opts.forEach(col=>{const d=document.createElement('div');d.className='color-cell';d.style.background=col.h;d.onclick=()=>{$('cst').textContent=col.n===target.n?'درست! ✓':'اشتباه!';if(col.n===target.n)score++;setTimeout(next,450)};cg.appendChild(d)})}}
+function initSudoku(c){const puzzle=[[1,0,0,4],[0,0,1,0],[0,4,0,0],[2,0,0,3]],sol=[[1,2,3,4],[3,4,1,2],[4,3,2,1],[2,1,4,3]];c.innerHTML=`<div class="game-header"><h2>🧩 سودوکو ۴×۴</h2><p>هر ردیف، ستون و بلوک ۲×۲ اعداد ۱ تا ۴</p></div><div class="sudoku-board" id="sb"></div><div style="text-align:center;margin-top:12px"><button class="btn-game" id="sc">بررسی پاسخ</button></div><div class="game-status" id="sst"></div>`;const sb=$('sb');for(let r=0;r<4;r++)for(let c2=0;c2<4;c2++){const cell=document.createElement('div');cell.className='sudoku-cell'+(puzzle[r][c2]?' fixed':'');if(puzzle[r][c2])cell.textContent=toFa(puzzle[r][c2]);else{const inp=document.createElement('input');inp.type='text';inp.maxLength=1;inp.dataset.r=r;inp.dataset.c=c2;inp.oninput=e=>{e.target.value=e.target.value.replace(/[^1-4۱-۴]/g,'')};cell.appendChild(inp)}sb.appendChild(cell)}$('sc').onclick=()=>{let ok=true;document.querySelectorAll('.sudoku-cell input').forEach(inp=>{let v=inp.value.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));if(parseInt(v)!==sol[+inp.dataset.r][+inp.dataset.c])ok=false});if(ok){$('sst').textContent='🎉 حل شد! +۱۵ امتیاز';addPts(15)}else $('sst').textContent='هنوز کامل درست نیست.'}}
+function initScramble(c){const words=[{w:'کتاب',s:'تاکب'},{w:'خانه',s:'نهخا'},{w:'دوست',s:'تسود'},{w:'آسمان',s:'مانسآ'},{w:'گل',s:'لگ'},{w:'خورشید',s:'دیشورخ'},{w:'ماه',s:'هام'},{w:'درخت',s:'تخرد'},{w:'بازی',s:'یزاب'}];const item=words[Math.floor(Math.random()*words.length)];let tries=0;c.innerHTML=`<div class="game-header"><h2>🔤 کلمه درهم</h2><p>حروف را مرتب کنید</p></div><div class="scramble-word">${item.s.split('').join(' ')}</div><div class="number-input-area"><input type="text" id="si" placeholder="پاسخ" style="width:160px"><br><button class="btn-game" id="sb2">بررسی</button></div><div class="game-status" id="sst2"></div>`;$('sb2').onclick=()=>{const a=$('si').value.trim();tries++;if(a===item.w){$('sst2').textContent=`درست! «${item.w}» +۱۰ امتیاز`;addPts(10);$('si').disabled=true}else{$('sst2').textContent=tries>=3?`پاسخ: ${item.w}`:'اشتباه، دوباره';if(tries>=3)$('si').disabled=true}}}
+function initSeq(c){const cols=['#EF4444','#3B82F6','#22C55E','#EAB308'];let seq=[],player=[],level=0,playing=false;c.innerHTML=`<div class="game-header"><h2>📶 توالی حافظه</h2><p>الگو را به خاطر بسپارید | سطح: <span id="sl">۰</span></p></div><div class="color-grid" id="sg" style="max-width:240px">${cols.map((col,i)=>`<div class="color-cell" data-i="${i}" style="background:${col};opacity:0.55"></div>`).join('')}</div><div style="text-align:center;margin-top:12px"><button class="btn-game" id="ss">شروع</button></div><div class="game-status" id="sst3"></div>`;document.querySelectorAll('#sg .color-cell').forEach(cell=>{cell.onclick=()=>{if(!playing)return;const i=+cell.dataset.i;flash(cell);player.push(i);if(player[player.length-1]!==seq[player.length-1]){$('sst3').textContent=`اشتباه! سطح ${toFa(level)}. +${toFa(level*3)} امتیاز`;addPts(level*3);playing=false;$('ss').style.display='inline-block';return}if(player.length===seq.length){$('sst3').textContent='درست! سطح بعد...';playing=false;setTimeout(next,700)}}});$('ss').onclick=()=>{seq=[];level=0;$('ss').style.display='none';next()};function next(){level++;$('sl').textContent=toFa(level);player=[];seq.push(Math.floor(Math.random()*4));play()}function play(){$('sst3').textContent='نگاه کنید...';let i=0;const iv=setInterval(()=>{if(i>=seq.length){clearInterval(iv);playing=true;$('sst3').textContent='نوبت شما!';return}flash(document.querySelector('#sg .color-cell[data-i="'+seq[i]+'"]'));i++},650)}function flash(el){el.style.opacity='1';el.style.transform='scale(1.08)';setTimeout(()=>{el.style.opacity='0.55';el.style.transform='scale(1)'},320)}}
+loadPts();renderGames();
+</script>
+</body>
+</html>
